@@ -49,18 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             echo "<p style='color:red;'>Email ou mot de passe incorrect.</p>";
         }
     }
-    ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Connexion</title>
-</head>
-<body>
 
-    <h1>Connexion</h1>
-
-    <?php
     if (isset($_GET['erreur'])) {
 
         if ($_GET['erreur'] == 'champs') {
