@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>REVIEWEO - Films et séries</title>
   <link rel="stylesheet" href="style.css">
+  
 </head>
 <body>
 
@@ -14,6 +15,17 @@
   </header>
 
   <main>
+      <script>
+    const simplifier = texte => texte.normalize('NFD').toLowerCase();
+    document.getElementById('recherche').addEventListener('input', e => {
+      
+      const recherche = simplifier(e.target.value.trim());
+      
+      document.querySelectorAll('.affiche').forEach(affiche => {
+        affiche.hidden = !simplifier(affiche.querySelector('img').alt).includes(recherche);
+      });
+    });
+  </script>
     <h2>Films</h2>
     <div class="grille">
       <a class="affiche" href="#titanic"><img src="affiches/titanic.png" alt="Titanic" loading="lazy"></a>
@@ -909,15 +921,6 @@
     </fieldset>
   </section>
 
-  <script>
-    // Seul JS de la page : filtrer les affiches selon le texte tapé (sans tenir compte des majuscules ni des accents)
-    const simplifier = texte => texte.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-    document.getElementById('recherche').addEventListener('input', e => {
-      const recherche = simplifier(e.target.value.trim());
-      document.querySelectorAll('.affiche').forEach(affiche => {
-        affiche.hidden = !simplifier(affiche.querySelector('img').alt).includes(recherche);
-      });
-    });
-  </script>
+
 </body>
 </html>
