@@ -1,237 +1,132 @@
-/* ===== Base ===== */
-* {
-  box-sizing: border-box;
+:root {
+    --couleur-sombre: #14141a;   /* fond du bandeau */
+    --couleur-accent: #d62839;   /* rouge cinéma : boutons, titres */
+    --couleur-accent-fonce: #a81e2c;  /* rouge plus foncé au survol */
+    --couleur-fond: #181819;     /* fond gris clair de la page */
+}
+
+
+/* ---------- 2. LA PAGE EN GÉNÉRAL ---------- */
+html {
+    scroll-behavior: smooth;     /* défilement doux quand on clique sur Films / Séries */
 }
 
 body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #0d0d12;
-  color: #eee;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--couleur-fond);   /* var(...) utilise une variable */
 }
 
-/* ===== En-tête + recherche ===== */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 2rem;
-  background: rgba(13, 13, 18, 0.95);
-  border-bottom: 3px solid #e63946;
+
+/* ---------- 3. LA BARRE DE NAVIGATION ---------- */
+.navbar-brand {
+    font-weight: bold;
+    letter-spacing: 1px;         /* petit espace entre les lettres */
 }
 
-header h1 {
-  margin: 0;
-  font-size: 1.8rem;
-  color: #f4c95d;
+/* :hover = quand la souris est sur l'élément */
+.navbar .nav-link:hover {
+    color: var(--couleur-accent);
 }
 
-#recherche {
-  flex: 1;
-  max-width: 420px;
-  padding: 0.7rem 1rem;
-  border: 2px solid #333;
-  border-radius: 999px;
-  background: #1c1c24;
-  color: #eee;
-  font-size: 1rem;
+
+/* ---------- 4. LE BANDEAU D'ACCUEIL (classe "hero") ---------- */
+.hero {
+    background-color: var(--couleur-sombre);
+    color: white;
+    padding: 100px 20px;         /* espace à l'intérieur : haut/bas 100px, côtés 20px */
 }
 
-#recherche:focus {
-  outline: none;
-  border-color: #f4c95d;
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: bold;
 }
 
-/* ===== Grilles d'affiches ===== */
-main {
-  padding: 1rem 2rem 3rem;
+.hero p {
+    font-size: 18px;
+    color: #ccc;                 /* gris clair */
 }
 
+
+/* ---------- 5. LA BARRE DE RECHERCHE ---------- */
+.search-form {
+    max-width: 500px;            /* largeur maximum du champ */
+    margin: 30px auto 0;         /* "auto" à gauche et à droite = centré */
+}
+
+.search-form input {
+    border-radius: 30px;         /* bords bien arrondis */
+    padding: 12px 20px;
+}
+
+
+/* ---------- 6. LES TITRES DE SECTION (Films / Séries) ---------- */
 main h2 {
-  margin: 2rem 0 1rem;
-  padding-left: 0.6rem;
-  border-left: 5px solid #e63946;
+    color: var(--couleur-accent);
+    font-weight: bold;
 }
 
-.grille {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1.2rem;
+
+/* ---------- 7. LES CARTES (affiches) ---------- */
+.card {
+    height: 100%;                /* toutes les cartes d'une ligne ont la même hauteur */
+    border: none;                /* on enlève le contour gris de Bootstrap */
+    border-radius: 12px;         /* coins arrondis */
+    overflow: hidden;            /* l'image ne dépasse pas des coins arrondis */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);   /* petite ombre */
+    transition: transform 0.2s, box-shadow 0.2s; /* animation douce de 0,2 seconde */
 }
 
-.affiche img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  border-radius: 8px;
-  transition: transform 0.2s, box-shadow 0.2s;
+/* Quand la souris passe sur une carte : elle monte un peu */
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
-.affiche:hover img,
-.affiche:focus-visible img {
-  transform: scale(1.05);
-  box-shadow: 0 0 0 3px #f4c95d;
+.card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;         /* format d'une affiche : 2 de large pour 3 de haut */
+    object-fit: cover;           /* l'image remplit l'espace sans être déformée */
 }
 
-/* ===== Fiche film / série (affichée quand on clique, grâce à :target) ===== */
-.fiche {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  overflow-y: auto;
-  padding: 2rem;
-  background: #0d0d12;
+.card-title {
+    font-size: 18px;
+    font-weight: bold;
 }
 
-.fiche:target {
-  display: grid;
-  grid-template-columns: 260px 1fr 220px;
-  gap: 2rem;
-  align-content: start;
+.card-text {
+    color: #666;
 }
 
-.retour {
-  grid-column: 1 / -1;
-  justify-self: start;
-  color: #f4c95d;
-  font-size: 1.1rem;
-  text-decoration: none;
+
+/* ---------- 8. LES BOUTONS ---------- */
+/* Bootstrap met les boutons "primary" en bleu : on les passe en rouge */
+.btn-primary {
+    background-color: var(--couleur-accent);
+    border-color: var(--couleur-accent);
 }
 
-.retour:hover {
-  text-decoration: underline;
+.btn-primary:hover {
+    background-color: var(--couleur-accent-fonce);
+    border-color: var(--couleur-accent-fonce);
 }
 
-.fiche > img {
-  width: 100%;
-  border-radius: 10px;
+
+/* ---------- 9. LE PIED DE PAGE ---------- */
+footer {
+    margin-top: 60px;
 }
 
-.infos h2 {
-  margin-top: 0;
-  font-size: 2rem;
-}
 
-.date {
-  color: #f4c95d;
-  font-weight: bold;
-}
+/* ---------- 10. LES PETITS ÉCRANS (téléphones) ----------
+   Ces règles ne s'appliquent que si l'écran fait 576px de large ou moins. */
+@media (max-width: 576px) {
+    .hero {
+        padding: 60px 20px;
+    }
 
-.infos p {
-  line-height: 1.6;
-}
-
-/* ===== Note en pop-corn ===== */
-.note {
-  margin: 0;
-  padding: 1rem;
-  border: 2px solid #333;
-  border-radius: 12px;
-  text-align: center;
-}
-
-.note legend {
-  padding: 0 0.5rem;
-  font-weight: bold;
-}
-
-.boite {
-  position: relative;
-  width: 120px;
-  height: 230px;
-  margin: 0 auto 1rem;
-}
-
-/* le carton : trapèze à rayures rouges et blanches */
-.carton {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 140px;
-  background: repeating-linear-gradient(90deg, #e63946 0 15px, #fff 15px 30px);
-  clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
-}
-
-/* le pop-corn : des ronds crème empilés au-dessus du carton, vides par défaut */
-.grains {
-  position: absolute;
-  bottom: 130px;
-  left: 2px;
-  right: 2px;
-  height: 0;
-  background:
-    radial-gradient(circle closest-side, #fffdf3 0 50%, #f6d77a 88%, transparent 100%) left 0 bottom 0 / 20px 20px,
-    radial-gradient(circle closest-side, #fbe9b0 0 50%, #e9b949 88%, transparent 100%) left 10px bottom 10px / 20px 20px;
-  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
-  transition: height 0.3s, left 0.3s, right 0.3s;
-}
-
-.note:has(input[value="1"]:checked) .grains { height: 20px; }
-.note:has(input[value="2"]:checked) .grains { height: 40px; }
-.note:has(input[value="3"]:checked) .grains { height: 60px; }
-.note:has(input[value="4"]:checked) .grains { height: 80px; }
-.note:has(input[value="5"]:checked) .grains { height: 100px; left: -14px; right: -14px; }
-
-/* boutons 1 à 5 : le vrai bouton radio est caché mais reste utilisable au clavier */
-.choix {
-  display: flex;
-  justify-content: center;
-  gap: 0.4rem;
-}
-
-.choix input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-
-.choix span {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: 2px solid #f4c95d;
-  border-radius: 50%;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.choix label:hover span {
-  background: #3a3220;
-}
-
-.choix input:checked + span {
-  background: #f4c95d;
-  color: #0d0d12;
-}
-
-.choix input:focus-visible + span {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-}
-
-/* ===== Petits écrans : la fiche passe sur une colonne ===== */
-@media (max-width: 800px) {
-  .fiche:target {
-    grid-template-columns: 1fr;
-  }
-
-  .fiche > img {
-    max-width: 260px;
-  }
-
-  header,
-  main {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
+    .hero h1 {
+        font-size: 28px;
+    }
 }
