@@ -48,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         } elseif ($_GET['erreur'] == 'identifiants') {
             echo "<p style='color:red;'>Email ou mot de passe incorrect.</p>";
         }
-
+    }
 <!DOCTYPE html>
 <html lang="fr">
 <head>
