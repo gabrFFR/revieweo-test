@@ -2,7 +2,6 @@
 session_start();
 require_once 'config.php';
 
-$erreur = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -45,12 +44,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         if ($_GET['erreur'] == 'champs') {
             echo "<p style='color:red;'>Veuillez remplir tous les champs.</p>";
-            
+
+        } elseif ($_GET['erreur'] == 'identifiants') {
+            echo "<p style='color:red;'>Email ou mot de passe incorrect.</p>";
+        }
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion</title>
+</head>
+<body>
+
+    <h1>Connexion</h1>
+
+    <?php
+    if (isset($_GET['erreur'])) {
+
+        if ($_GET['erreur'] == 'champs') {
+            echo "<p style='color:red;'>Veuillez remplir tous les champs.</p>";
+
         } elseif ($_GET['erreur'] == 'identifiants') {
             echo "<p style='color:red;'>Email ou mot de passe incorrect.</p>";
         }
     }
-    ?>            
+    ?>
 
     <form method="POST" action="traitement.php">
 
@@ -67,10 +86,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <button type="submit">Se connecter</button>
 
     </form>
-
-    <p style="color:red;">
-        <?= htmlspecialchars($erreur) ?>
-    </p>
 
 </body>
 </html>
