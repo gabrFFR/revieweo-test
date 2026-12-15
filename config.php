@@ -17,6 +17,6 @@ try{
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 }catch(PDOException $e){
-    die("Erreur : impossible de se conencter a la base de données.");
+    die("Erreur : impossible de se connecté a la base de données.");
 }
 ?>
