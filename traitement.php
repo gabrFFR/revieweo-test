@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Rechercher l'utilisateur dans la base de données
-    $sql = "SELECT * FROM utilisateurs WHERE email = :email";
+    $sql = "SELECT * FROM users WHERE email = :email";
 
     $requete = $pdo->prepare($sql);
     $requete->execute([
