@@ -5,26 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>REVIEWEO - Films et séries</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
   
 </head>
 <body>
 
-  <header>
+   <header>
     <h1>🍿 REVIEWEO</h1>
-    <input type="search" id="recherche" placeholder="Rechercher un film ou une série..." aria-label="Rechercher un film ou une série">
+   <input type="search" id="recherche" placeholder="Rechercher un film ou une série..." aria-label="Rechercher un film ou une série">
   </header>
 
   <main>
-      <script>
-    const simplifier = texte => texte.normalize('NFD').toLowerCase();
-    document.getElementById('recherche').addEventListener('input', e => {
-      
-      const recherche = simplifier(e.target.value.trim());
-      
-      document.querySelectorAll('.affiche').forEach(affiche => {
-        affiche.hidden = !simplifier(affiche.querySelector('img').alt).includes(recherche);
-      });
-    });
+  
   </script>
     <h2>Films</h2>
     <div class="grille">

@@ -44,7 +44,7 @@ header h1 {
 
 #recherche:focus {
   outline: none;
-  border-color: #f4c95d;
+  border-color: #5f4d5f;
 }
 
 /* ===== Grilles d'affiches ===== */
@@ -234,4 +234,6 @@ main h2 {
     padding-left: 1rem;
     padding-right: 1rem;
   }
+
 }
+
