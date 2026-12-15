@@ -71,6 +71,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <form method="POST">
 
+        <label>Prénom :</label>
+        <input type="firstname" name="firstname" required>
+
+        <label>Nom :</label>
+        <input type="lastname" name="lastname" required>
+
         <label>Adresse e-mail :</label>
         <input type="email" name="email" required>
 
@@ -81,6 +87,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <br><br>
 
+        <label>Rôle</label>
+        <select name="role" required>
+            <option value="user">Utilisateur</option>
+            <option value="critique">Critique</option>
+        </select>    
+
+        <br><br>
+        
         <button type="submit">S'inscrire</button>
 
     </form>
