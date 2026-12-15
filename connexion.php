@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once 'config.php';
@@ -40,6 +39,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body>
 
     <h1>Connexion</h1>
+
+    <?php
+    if (isset($_GET['erreur'])) {
+
+        if ($_GET['erreur'] == 'champs') {
+            echo "<p style='color:red;'>Veuillez remplir tous les champs.</p>";
+            
+        } elseif ($_GET['erreur'] == 'identifiants') {
+            echo "<p style='color:red;'>Email ou mot de passe incorrect.</p>";
+        }
+    }
+    ?>            
 
     <form method="POST" action="traitement.php">
 
