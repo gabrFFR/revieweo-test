@@ -9,4 +9,4 @@ require_once __DIR__ . '/classes/UserManager.php';
 
 $pdo = Database::getConnection();
 
-$utilisateur = $_SESSION['user'] ?? null;
+$utilisateur = $_SESSION['revieweo_user'] ?? null;

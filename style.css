@@ -1,132 +1,133 @@
-:root {
-    --couleur-sombre: #14141a;   /* fond du bandeau */
-    --couleur-accent: #d62839;   /* rouge cinéma : boutons, titres */
-    --couleur-accent-fonce: #a81e2c;  /* rouge plus foncé au survol */
-    --couleur-fond: #181819;     /* fond gris clair de la page */
-}
-
-
-/* ---------- 2. LA PAGE EN GÉNÉRAL ---------- */
-html {
-    scroll-behavior: smooth;     /* défilement doux quand on clique sur Films / Séries */
-}
-
+/* ===== 1. LA PAGE ===== */
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: var(--couleur-fond);   /* var(...) utilise une variable */
+    margin: 0;                     /* enlève la marge autour de la page */
+    font-family: Arial, sans-serif; /* police d'écriture */
+    background-color: #0d0d12;     /* fond noir */
+    color: #eeeeee;                /* texte gris clair */
+}
+
+a {
+    color: #f4c95d;                /* liens en jaune */
 }
 
 
-/* ---------- 3. LA BARRE DE NAVIGATION ---------- */
-.navbar-brand {
-    font-weight: bold;
-    letter-spacing: 1px;         /* petit espace entre les lettres */
+/* ===== 2. L'EN-TÊTE ===== */
+header {
+    display: flex;                 /* met le logo, la recherche et les boutons sur une ligne */
+    justify-content: space-between; /* espace entre eux */
+    align-items: center;           /* centrés en hauteur */
+    padding: 15px 30px;            /* espace à l'intérieur */
+    border-bottom: 3px solid #e63946; /* ligne rouge en dessous */
 }
 
-/* :hover = quand la souris est sur l'élément */
-.navbar .nav-link:hover {
-    color: var(--couleur-accent);
+header h1 {
+    margin: 0;                     /* enlève l'espace autour du titre */
+    font-size: 28px;
 }
 
-
-/* ---------- 4. LE BANDEAU D'ACCUEIL (classe "hero") ---------- */
-.hero {
-    background-color: var(--couleur-sombre);
-    color: white;
-    padding: 100px 20px;         /* espace à l'intérieur : haut/bas 100px, côtés 20px */
-}
-
-
-.hero h1 {
-    font-size: 42px;
-    font-weight: bold;
-}
-
-.hero p {
-    font-size: 18px;
-    color: #ccc;                 /* gris clair */
+header h1 a {
+    color: #f4c95d;                /* logo en jaune */
+    text-decoration: none;         /* pas de soulignement */
 }
 
 
-/* ---------- 5. LA BARRE DE RECHERCHE ---------- */
-.search-form {
-    max-width: 500px;            /* largeur maximum du champ */
-    margin: 30px auto 0;         /* "auto" à gauche et à droite = centré */
+/* ===== 3. LA BARRE DE RECHERCHE ===== */
+#recherche {
+    width: 350px;                  /* largeur du champ */
+    padding: 10px 15px;            /* espace dans le champ */
+    border-radius: 20px;           /* bords arrondis */
+    border: 2px solid #333333;     /* contour gris */
+    background-color: #1c1c24;     /* fond gris foncé */
+    color: white;                  /* texte tapé en blanc */
 }
 
-.search-form input {
-    border-radius: 30px;         /* bords bien arrondis */
-    padding: 12px 20px;
+
+/* ===== 4. LE CONTENU ===== */
+main {
+    padding: 20px 30px;            /* espace autour du contenu */
 }
 
-
-/* ---------- 6. LES TITRES DE SECTION (Films / Séries) ---------- */
 main h2 {
-    color: var(--couleur-accent);
-    font-weight: bold;
+    color: #e63946;                /* titres "Films" et "Séries" en rouge */
+    margin-top: 30px;
 }
 
 
-/* ---------- 7. LES CARTES (affiches) ---------- */
-.card {
-    height: 100%;                /* toutes les cartes d'une ligne ont la même hauteur */
-    border: none;                /* on enlève le contour gris de Bootstrap */
-    border-radius: 12px;         /* coins arrondis */
-    overflow: hidden;            /* l'image ne dépasse pas des coins arrondis */
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);   /* petite ombre */
-    transition: transform 0.2s, box-shadow 0.2s; /* animation douce de 0,2 seconde */
+/* ===== 5. LA GRILLE D'AFFICHES ===== */
+.grille {
+    display: grid;                       /* range les affiches en grille */
+    grid-template-columns: repeat(6, 1fr); /* 6 affiches par ligne */
+    gap: 20px;                           /* espace entre les affiches */
 }
 
-/* Quand la souris passe sur une carte : elle monte un peu */
-.card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+.affiche img {
+    width: 100%;                   /* l'image prend toute la largeur de sa case */
+    border-radius: 8px;            /* coins arrondis */
 }
 
-.card img {
-    width: 100%;
-    aspect-ratio: 2 / 3;         /* format d'une affiche : 2 de large pour 3 de haut */
-    object-fit: cover;           /* l'image remplit l'espace sans être déformée */
-}
-
-.card-title {
-    font-size: 18px;
-    font-weight: bold;
-}
-
-.card-text {
-    color: #666;
+.affiche img:hover {
+    transform: scale(1.05);        /* grossit un peu au survol de la souris */
 }
 
 
-/* ---------- 8. LES BOUTONS ---------- */
-/* Bootstrap met les boutons "primary" en bleu : on les passe en rouge */
-.btn-primary {
-    background-color: var(--couleur-accent);
-    border-color: var(--couleur-accent);
+/* ===== 6. LA FICHE D'UN FILM ===== */
+.fiche {
+    display: flex;                 /* affiche, infos et note côte à côte */
+    gap: 30px;                     /* espace entre les trois */
+    padding: 30px;
 }
 
-.btn-primary:hover {
-    background-color: var(--couleur-accent-fonce);
-    border-color: var(--couleur-accent-fonce);
+.fiche > img {
+    width: 250px;                  /* taille de l'affiche */
+    border-radius: 10px;
+}
+
+.date {
+    color: #f4c95d;                /* date en jaune */
+    font-weight: bold;             /* en gras */
 }
 
 
-/* ---------- 9. LE PIED DE PAGE ---------- */
+/* ===== 7. LA NOTE (boutons 1 à 5) ===== */
+.note {
+    border: 2px solid #333333;     /* cadre gris */
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+.choix span {
+    display: inline-block;         /* permet de donner une taille */
+    width: 30px;
+    height: 30px;
+    line-height: 30px;             /* centre le chiffre en hauteur */
+    border: 2px solid #f4c95d;     /* rond jaune */
+    border-radius: 50%;            /* 50% = forme ronde */
+    cursor: pointer;               /* la souris devient une main */
+}
+
+.choix input {
+    display: none;                 /* cache le petit rond radio du navigateur */
+}
+
+.choix input:checked + span {
+    background-color: #f4c95d;     /* le chiffre choisi devient jaune */
+    color: black;
+}
+
+
+/* ===== 8. LES FORMULAIRES ===== */
+.formulaire {
+    max-width: 450px;              /* largeur maximum */
+    margin: 0 auto;                /* centré */
+}
+
+
+/* ===== 9. LE PIED DE PAGE ===== */
 footer {
-    margin-top: 60px;
-}
-
-
-/* ---------- 10. LES PETITS ÉCRANS (téléphones) ----------
-   Ces règles ne s'appliquent que si l'écran fait 576px de large ou moins. */
-@media (max-width: 576px) {
-    .hero {
-        padding: 60px 20px;
-    }
-
-    .hero h1 {
-        font-size: 28px;
-    }
+    margin-top: 50px;
+    padding: 20px;
+    text-align: center;            /* texte centré */
+    color: gray;
+    border-top: 3px solid #e63946; /* ligne rouge au-dessus */
 }

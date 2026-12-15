@@ -15,11 +15,11 @@ require 'templates/header.php';
 <?php if ($oeuvre === null) { ?>
   <main>
     <h2>Film ou série introuvable</h2>
-    <a class="retour" href="index.php">← Retour à l'accueil</a>
+    <a class="retour" href="index.php"> Retour à l'accueil</a>
   </main>
 <?php } else { ?>
   <section class="fiche">
-    <a class="retour" href="index.php">← Retour</a>
+    <a class="retour" href="index.php"> Retour</a>
     <img src="<?= htmlspecialchars($oeuvre->getAffiche()) ?>" alt="Affiche de <?= htmlspecialchars($oeuvre->getTitre()) ?>">
     <div class="infos">
       <h2><?= htmlspecialchars($oeuvre->getTitre()) ?></h2>
