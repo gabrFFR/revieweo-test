@@ -4,14 +4,18 @@ require_once 'config.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $email = trim($_POST["email"]);
-    $password = $_POST["password"];
-
-    // Vérifier les champs
-    if (empty($email) || empty($password)) {
-        header("Location: inscription.php?erreur=champs");
-        exit();
-    }
+    $firstname = trim($_POST["firstname"] ?? '');
+    $lastname = trim($_POST["lastname"] ?? '');
+    $email = trim($_POST["email"] ?? '');
+    $password = $_POST["password"] ?? '';
+    $role = $_POST["role"] ?? 'user';
+    if (empty($firstname) || empty($lastname) || empty($email) || empty($password)) {
+   header("Location: inscription.php?erreur=champs");
+   exit();
+}
+if (!in_array($role, ['user', 'critique'], true)) {
+   exit("Rôle non autorisé.");
+}
 
     // Vérifier si l'email existe déjà
     $sql = "SELECT * FROM users WHERE email = :email";
@@ -26,23 +30,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Location: inscription.php?erreur=email");
         exit();
     }
-
-    // Hachage du mot de passe
-    $password_hash = password_hash($password, PASSWORD_DEFAULT);
-
-    // Insertion dans la base
-    $sql = "INSERT INTO users (email, password)
-            VALUES (:email, :password)";
-
-    $requete = $pdo->prepare($sql);
-
-    $requete->execute([
-        'email' => $email,
-        'password' => $password_hash
-    ]);
-
-    header("Location: connexion.php");
-    exit();
+$password = password_hash($password, PASSWORD_DEFAULT);
+$sql = "INSERT INTO users (firstname, lastname, email, password, role)
+       VALUES (:firstname, :lastname, :email, :password, :role)";
+$requete = $pdo->prepare($sql);
+$requete->execute([
+   'firstname' => $firstname,
+   'lastname' => $lastname,
+   'email' => $email,
+   'password' => $password,
+   'role' => $role
+]);
 }
 ?>
 
@@ -71,11 +69,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <form method="POST">
 
-        <label>Prénom :</label>
-        <input type="firstname" name="firstname" required>
-
-        <label>Nom :</label>
-        <input type="lastname" name="lastname" required>
+       <label>Prénom :</label>
+    <input type="text" name="firstname" required>
+    
+    <label>Nom :</label>
+    <input type="text" name="lastname" required>
 
         <label>Adresse e-mail :</label>
         <input type="email" name="email" required>
