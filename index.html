@@ -13,11 +13,31 @@
    <header>
     <h1>🍿 REVIEWEO</h1>
    <input type="search" id="recherche" placeholder="Rechercher un film ou une série..." aria-label="Rechercher un film ou une série">
+  
+   <details class="filtre">
+      <summary aria-label="Filtrer par genre">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M2 6h11.5M18.5 6H22M2 12h6.5M13.5 12H22M2 18h2.5M9.5 18H22"/>
+      <circle cx="16" cy="6" r="2.5"/>
+      <circle cx="11" cy="12" r="2.5"/>
+      <circle cx="7" cy="18" r="2.5"/>
+    </svg>
+  </summary>
+  <div class="menu-tags">
+    <button type="button" class="tag">Action</button>
+    <button type="button" class="tag">Aventure</button>
+    <button type="button" class="tag">Comédie</button>
+    <button type="button" class="tag">Drame</button>
+    <button type="button" class="tag">Science-fiction</button>
+    <button type="button" class="tag">Horreur</button>
+    <button type="button" class="tag">Animation</button>
+    <button type="button" class="tag">Thriller</button>
+  </div>
+   </details>
   </header>
 
   <main>
-  
-  </script>
+
     <h2>Films</h2>
     <div class="grille">
       <a class="affiche" href="#titanic"><img src="affiches/titanic.png" alt="Titanic" loading="lazy"></a>

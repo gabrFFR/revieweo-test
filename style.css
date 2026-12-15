@@ -19,10 +19,75 @@ header {
   flex-wrap: wrap;
   gap: 1rem;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 1rem 2rem;
   background: rgba(13, 13, 18, 0.95);
   border-bottom: 3px solid #e63946;
+
+  
+  /* le rond avec l'entonnoir */
+.filtre {
+  position: relative;
+}
+
+.filtre summary {
+  list-style: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #333;
+  border-radius: 50%;
+  background: #1c1c24;
+  color: #eee;
+  cursor: pointer;
+}
+
+.filtre summary::-webkit-details-marker {
+  display: none;
+}
+
+.filtre summary img {
+  filter: invert(1);
+}
+
+.filtre[open] summary,
+.filtre summary:hover {
+  border-color: #f4c95d;
+}
+
+/* le petit menu qui s'ouvre */
+.menu-tags {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 260px;
+  padding: 0.8rem;
+  border: 2px solid #333;
+  border-radius: 12px;
+  background: #1c1c24;
+}
+
+/* les tags */
+.tag {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  background: transparent;
+  color: #eee;
+  cursor: pointer;
+}
+
+.tag:hover {
+  background: #f4c95d;
+  color: #0d0d12;
+  
+}
+
 }
 
 header h1 {
@@ -40,6 +105,7 @@ header h1 {
   background: #1c1c24;
   color: #eee;
   font-size: 1rem;
+  justify-content: flex-start;
 }
 
 #recherche:focus {
