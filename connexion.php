@@ -6,7 +6,7 @@ require_once 'config.php';
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $email = trim($_POST["email"]);
-    $mot_de_passe = $_POST["mot_de_passe"];
+    $password = $_POST["password"];
 
     // Recherche de l'utilisateur dans la base de données
     $sql = "SELECT * FROM utilisateurs WHERE email = :email";
@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $utilisateur = $requete->fetch(PDO::FETCH_ASSOC);
 
     // Vérification du mot de passe
-    if ($utilisateur && password_verify($mot_de_passe, $utilisateur['mot_de_passe'])) {
+    if ($utilisateur && password_verify($password, $utilisateur['password'])) {
 
         $_SESSION['utilisateur'] = $utilisateur['email'];
 
@@ -80,7 +80,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <br><br>
 
         <label>Mot de passe :</label>
-        <input type="password" name="mot_de_passe" required>
+        <input type="password" name="password" required>
 
         <br><br>
 
