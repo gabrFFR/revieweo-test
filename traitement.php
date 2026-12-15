@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password = $_POST["password"] ?? "";
 
     // Vérifier que les champs ne sont pas vides
-    if (empty($email) || empty($mot_de_passe)) {
+    if (empty($email) || empty($password)) {
         header("Location: connexion.php?erreur=champs");
         exit();
     }
