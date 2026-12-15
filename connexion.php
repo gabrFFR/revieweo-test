@@ -49,16 +49,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             echo "<p style='color:red;'>Email ou mot de passe incorrect.</p>";
         }
     }
-
-    if (isset($_GET['erreur'])) {
-
-        if ($_GET['erreur'] == 'champs') {
-            echo "<p style='color:red;'>Veuillez remplir tous les champs.</p>";
-
-        } elseif ($_GET['erreur'] == 'identifiants') {
-            echo "<p style='color:red;'>Email ou mot de passe incorrect.</p>";
-        }
-    }
     ?>
 
     <form method="POST" action="traitement.php">

@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -9,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Récupérer les informations du formulaire
     $email = trim($_POST["email"] ?? "");
-    $mot_de_passe = $_POST["mot_de_passe"] ?? "";
+    $password = $_POST["password"] ?? "";
 
     // Vérifier que les champs ne sont pas vides
     if (empty($email) || empty($mot_de_passe)) {
@@ -28,7 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $utilisateur = $requete->fetch(PDO::FETCH_ASSOC);
 
     // Vérifier l'existence de l'utilisateur et son mot de passe
-    if ($utilisateur && password_verify($mot_de_passe, $utilisateur['mot_de_passe'])) {
+    if ($utilisateur && password_verify($password, $utilisateur['password'])) {
 
         // Créer la session
         session_regenerate_id(true);
