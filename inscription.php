@@ -14,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Vérifier si l'email existe déjà
-    $sql = "SELECT * FROM utilisateurs WHERE email = :email";
+    $sql = "SELECT * FROM users WHERE email = :email";
     $requete = $pdo->prepare($sql);
     $requete->execute([
         'email' => $email
@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
     // Insertion dans la base
-    $sql = "INSERT INTO utilisateurs (email, password)
+    $sql = "INSERT INTO users (email, password)
             VALUES (:email, :password)";
 
     $requete = $pdo->prepare($sql);
