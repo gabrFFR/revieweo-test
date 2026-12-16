@@ -33,13 +33,20 @@ $peutCommenter = isset($_SESSION['revieweo_user'])
         <p>Aucun commentaire pour l'instant. Sois le premier !</p>
     <?php } ?>
 
-    <?php foreach ($commentaires as $commentaire) { ?>
-        <div class="commentaire">
-            <p class="commentaire-auteur">
-                <?= htmlspecialchars($commentaire['prenom']) ?>
-                · <?= date('d/m/Y H:i', strtotime($commentaire['date_creation'])) ?>
-            </p>
-            <p><?= nl2br(htmlspecialchars($commentaire['contenu'])) ?></p>
-        </div>
-    <?php } ?>
+    <?php if ($estConnecte) { ?>
+        <?php foreach ($commentaires as $commentaire) { ?>
+            <div class="commentaire">
+                <p class="commentaire-auteur">
+                   <?= htmlspecialchars($commentaire['prenom']) ?>
+                   · <?= date('d/m/Y H:i', strtotime($commentaire['date_creation'])) ?>
+                </p>
+                <p><?= nl2br(htmlspecialchars($commentaire['contenu'])) ?></p>
+            </div>
+        <?php } ?>
+
+    <?php } elseif (!empty($commentaires)) { ?>
+    
+        <p>
+            Connecte-toi pour lire les <?= count($commentaires) ?> commentaire(s).
+    <?php } ?>    
 </section>
