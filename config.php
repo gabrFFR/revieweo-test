@@ -1,12 +1,22 @@
 <?php
-session_start();
 
-require_once __DIR__ . '/classes/Database.php';
-require_once __DIR__ . '/classes/Oeuvre.php';
-require_once __DIR__ . '/classes/OeuvreManager.php';
-require_once __DIR__ . '/classes/User.php';
-require_once __DIR__ . '/classes/UserManager.php';
+use Dom\Mysql;
 
-$pdo = Database::getConnection();
+$host = "localhost";
+$dbname= "gestion_film";
+$username= "root";
+$password= "";
 
-$utilisateur = $_SESSION['revieweo_user'] ?? null;
+try{
+    $pdo= new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $username,
+        $password
+    );
+
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+}catch(PDOException $e){
+    die("Erreur : impossible de se connecté a la base de données.");
+}
+?>

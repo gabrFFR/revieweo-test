@@ -1,5 +1,5 @@
 <?php
-require_once 'init.php';
+require_once 'config.php';
 
 // On récupère les films et les séries depuis la base
 $manager = new OeuvreManager($pdo);
