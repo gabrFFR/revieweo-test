@@ -1,14 +1,13 @@
+
 <?php
 
-use Dom\Mysql;
-
 $host = "localhost";
-$dbname= "gestion_film";
-$username= "root";
-$password= "";
+$dbname = "revieweo";
+$username = "root";
+$password = "";
 
-try{
-    $pdo= new PDO(
+try {
+    $pdo = new PDO(
         "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
         $username,
         $password
@@ -16,7 +15,8 @@ try{
 
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-}catch(PDOException $e){
-    die("Erreur : impossible de se connecté a la base de données.");
+
+} catch (PDOException $e) {
+    die("Erreur : impossible de se connecter à la base de données.");
 }
-?>
+$utilisateur = $_SESSION['revieweo_user'] ?? null;

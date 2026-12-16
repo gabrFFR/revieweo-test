@@ -1,6 +1,7 @@
 <?php
-require_once 'config.php';
-
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/classes/OeuvreManager.php';
+require_once __DIR__ . '/classes/Oeuvre.php';
 // On récupère les films et les séries depuis la base
 $manager = new OeuvreManager($pdo);
 $films = $manager->findByType('film');

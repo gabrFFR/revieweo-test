@@ -18,7 +18,7 @@
 
     <nav class="d-flex gap-2 align-items-center">
       <?php if ($utilisateur) { ?>
-        <span>Bonjour <strong><?= htmlspecialchars($utilisateur['pseudo']) ?></strong></span>
+        <span>Bonjour <strong><?= htmlspecialchars($utilisateur['prenom']) ?></strong></span>
         <a href="deconnexion.php" class="btn btn-outline-light btn-sm">Déconnexion</a>
       <?php } else { ?>
         <a href="connexion.php" class="btn btn-outline-light btn-sm">Connexion</a>

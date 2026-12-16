@@ -1,5 +1,8 @@
 <?php
-require_once 'init.php';
+require_once 'config.php';
+require_once __DIR__ . '/classes/OeuvreManager.php';
+require_once __DIR__ . '/classes/Oeuvre.php';
+
 
 $manager = new OeuvreManager($pdo);
 $oeuvre = $manager->findById((int) ($_GET['id'] ?? 0));

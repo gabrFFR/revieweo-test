@@ -26,7 +26,7 @@ CREATE TABLE categorie (
 -- Films et séries (table ajoutée par rapport au schéma du sujet)
 CREATE TABLE oeuvre (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    titre VARCHAR(255) NOT NULL,
+    titre VARCHAR(255) NOT NULL,    
     type ENUM('film', 'serie') NOT NULL,
     date_sortie DATE,
     resume TEXT,
