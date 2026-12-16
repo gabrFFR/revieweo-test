@@ -8,13 +8,14 @@ CREATE DATABASE reviewe0 CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE reviewe0;
 
 -- Utilisateurs (role : 1 = utilisateur, 2 = critique, 3 = admin)
-CREATE TABLE user (
+CREATE TABLE `user` (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    pseudo VARCHAR(50) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100) NOT NULL,
+    email VARCHAR(191) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
-    role INT NOT NULL DEFAULT 1
-);
+    role ENUM('utilisateur', 'critique', 'admin') NOT NULL DEFAULT 'utilisateur'
+) ENGINE=InnoDB;
 
 -- Catégories (genres)
 CREATE TABLE categorie (
