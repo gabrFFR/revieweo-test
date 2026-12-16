@@ -131,3 +131,8 @@ footer {
     color: gray;
     border-top: 3px solid #e63946; /* ligne rouge au-dessus */
 }
+.commentaires { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+.commentaire-form textarea { width: 100%; padding: 10px; box-sizing: border-box; }
+.commentaire-form button { margin-top: 8px; padding: 8px 16px; cursor: pointer; }
+.commentaire { border: 1px solid rgba(128, 128, 128, 0.4); border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; }
+.commentaire-auteur { font-size: 14px; opacity: 0.7; margin: 0 0 6px; }

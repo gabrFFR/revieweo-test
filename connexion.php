@@ -1,73 +1,67 @@
 <?php
-session_start();
 require_once 'config.php';
- 
- 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
- 
-    $email = trim($_POST["email"]);
-    $password = $_POST["password"];
- 
-    // Recherche de l'utilisateur dans la base de données
-    $sql = "SELECT * FROM utilisateurs WHERE email = :email";
-    $requete = $pdo->prepare($sql);
+
+$erreur = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $email = trim($_POST['email'] ?? '');
+    $motDePasse = $_POST['password'] ?? '';
+
+    // Recherche de l'utilisateur dans la table "user"
+    $requete = $pdo->prepare("SELECT * FROM `user` WHERE email = :email");
     $requete->execute(['email' => $email]);
- 
-    $utilisateur = $requete->fetch(PDO::FETCH_ASSOC);
- 
-    // Vérification du mot de passe
-    if ($utilisateur && password_verify($password, $utilisateur['password'])) {
- 
-        $_SESSION['utilisateur'] = $utilisateur['email'];
- 
-        header("Location: accueil.php");
-        exit();
- 
-    } else {
-        $erreur = "Adresse e-mail ou mot de passe incorrect.";
+    $user = $requete->fetch(PDO::FETCH_ASSOC);
+
+    // Vérification du mot de passe (il doit avoir été enregistré avec password_hash)
+    if ($user && password_verify($motDePasse, $user['password'])) {
+
+        // On garde en session les infos utiles (jamais le mot de passe)
+        $_SESSION['revieweo_user'] = [
+            'id'     => (int) $user['id'],
+            'prenom' => $user['prenom'],
+            'nom'    => $user['nom'],
+            'email'  => $user['email'],
+            'role'   => $user['role'],
+        ];
+
+        header('Location: index.php');
+        exit;
     }
+
+    $erreur = "Adresse e-mail ou mot de passe incorrect.";
 }
 ?>
- 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion</title>
 </head>
 <body>
- 
+
     <h1>Connexion</h1>
- 
-    <?php
-    if (isset($_GET['erreur'])) {
- 
-        if ($_GET['erreur'] == 'champs') {
-            echo "<p style='color:red;'>Veuillez remplir tous les champs.</p>";
- 
-        } elseif ($_GET['erreur'] == 'identifiants') {
-            echo "<p style='color:red;'>Email ou mot de passe incorrect.</p>";
-        }
-    }
-    ?>
- 
-    <form method="POST" action="traitement.php">
- 
-        <label>Adresse e-mail :</label>
-        <input type="email" name="email" required>
- 
+
+    <?php if ($erreur !== '') { ?>
+        <p style="color:red;"><?= htmlspecialchars($erreur) ?></p>
+    <?php } ?>
+
+    <form method="POST" action="connexion.php">
+
+        <label for="email">Adresse e-mail :</label>
+        <input type="email" id="email" name="email" required>
+
         <br><br>
- 
-        <label>Mot de passe :</label>
-        <input type="password" name="password" required>
- 
+
+        <label for="password">Mot de passe :</label>
+        <input type="password" id="password" name="password" required>
+
         <br><br>
- 
+
         <button type="submit">Se connecter</button>
- 
+
     </form>
- 
+
 </body>
 </html>
- 
- 

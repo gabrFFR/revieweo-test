@@ -64,6 +64,17 @@ CREATE TABLE critique_categorie (
     FOREIGN KEY (id_categorie) REFERENCES categorie(id) ON DELETE CASCADE
 );
 
+-- Commentaires sur les films et séries
+CREATE TABLE commentaire (
+    id            INT AUTO_INCREMENT PRIMARY KEY,
+    id_oeuvre     INT NOT NULL,
+    id_user       INT NOT NULL,
+    contenu       TEXT NOT NULL,
+    date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_oeuvre) REFERENCES oeuvre(id) ON DELETE CASCADE,
+    FOREIGN KEY (id_user)   REFERENCES `user`(id) ON DELETE CASCADE
+);
+
 -- ===== Données =====
 
 INSERT INTO categorie (nom) VALUES

@@ -2,7 +2,7 @@
 require_once 'config.php';
 require_once __DIR__ . '/classes/OeuvreManager.php';
 require_once __DIR__ . '/classes/Oeuvre.php';
-
+require_once __DIR__ . '/classes/CommentaireManager.php';
 
 $manager = new OeuvreManager($pdo);
 $oeuvre = $manager->findById((int) ($_GET['id'] ?? 0));
@@ -44,6 +44,9 @@ require 'templates/header.php';
       </div>
     </fieldset>
   </section>
+
+  <?php require 'templates/commentaires.php'; ?>
+
 <?php } ?>
 
 <?php require 'templates/footer.php'; ?>
