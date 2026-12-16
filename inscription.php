@@ -60,6 +60,78 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 ?>
 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #02030d;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Barre de navigation */
+header {
+    background: #040615;
+    border-bottom: 2px solid #ff2d55;
+    padding: 15px 30px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #ffc107;
+    font-size: 2rem;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Formulaire centré */
+.container {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.formulaire {
+    width: 400px;
+}
+
+.formulaire h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.formulaire input,
+.formulaire select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.formulaire button {
+    width: 100%;
+    padding: 10px;
+    background: #ffc107;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.erreur {
+    color: red;
+    margin-bottom: 15px;
+}
+</style>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -70,7 +142,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <body>
 
-    <h1>Inscription</h1>
+    <header>
+    <div class="navbar">
+        <a href="index.php" class="logo">🍿 REVIEWEO</a>
+    </div>
+    </header>
 
     <?php
     if (isset($_GET['erreur'])) {
@@ -88,8 +164,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
     ?>
+    <div class="container">
+      <div class="formulaire">
 
-    <form method="POST">
+     <h1>Inscription</h1>
+
+     <form method="POST">
 
         <label>Prénom :</label>
         <input type="text" name="prenom" required>
@@ -121,7 +201,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <button type="submit">S'inscrire</button>
 
-    </form>
-
+     </form>
+    </div>
+      </div>
 </body>
 </html>
