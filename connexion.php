@@ -8,15 +8,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $motDePasse = $_POST['password'] ?? '';
 
-    // Recherche de l'utilisateur dans la table "user"
     $requete = $pdo->prepare("SELECT * FROM `user` WHERE email = :email");
     $requete->execute(['email' => $email]);
     $user = $requete->fetch(PDO::FETCH_ASSOC);
 
-    // Vérification du mot de passe (il doit avoir été enregistré avec password_hash)
     if ($user && password_verify($motDePasse, $user['password'])) {
 
-        // On garde en session les infos utiles (jamais le mot de passe)
         $_SESSION['revieweo_user'] = [
             'id'     => (int) $user['id'],
             'prenom' => $user['prenom'],
@@ -32,36 +29,122 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $erreur = "Adresse e-mail ou mot de passe incorrect.";
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #02030d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #040615;
+            border-bottom: 2px solid #ff2d55;
+            padding: 15px 30px;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            color: #ffc107;
+            text-decoration: none;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .container {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .formulaire {
+            width: 400px;
+        }
+
+        .formulaire h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .formulaire label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .formulaire input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .formulaire button {
+            width: 100%;
+            padding: 10px;
+            background: #ffc107;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .erreur {
+            color: red;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+    </style>
+
 </head>
 <body>
 
-    <h1>Connexion</h1>
+<header>
+    <div class="navbar">
+        <a href="index.php" class="logo">🍿 REVIEWEO</a>
+    </div>
+</header>
 
-    <?php if ($erreur !== '') { ?>
-        <p style="color:red;"><?= htmlspecialchars($erreur) ?></p>
-    <?php } ?>
+<div class="container">
 
-    <form method="POST" action="connexion.php">
+    <div class="formulaire">
 
-        <label for="email">Adresse e-mail :</label>
-        <input type="email" id="email" name="email" required>
+        <h1>Connexion</h1>
 
-        <br><br>
+        <?php if ($erreur !== '') { ?>
+            <p class="erreur"><?= htmlspecialchars($erreur) ?></p>
+        <?php } ?>
 
-        <label for="password">Mot de passe :</label>
-        <input type="password" id="password" name="password" required>
+        <form method="POST" action="connexion.php">
 
-        <br><br>
+            <label for="email">Adresse e-mail :</label>
+            <input type="email" id="email" name="email" required>
 
-        <button type="submit">Se connecter</button>
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required>
 
-    </form>
+            <button type="submit">Se connecter</button>
+
+        </form>
+
+    </div>
+
+</div>
 
 </body>
 </html>
