@@ -6,12 +6,15 @@ $commentaires = $commentaireManager->findByOeuvre($idOeuvre);
 
 // Connecté ? (idUtilisateurConnecte() est définie dans config.php)
 $estConnecte = idUtilisateurConnecte() !== null;
+
+$peutCommenter = isset($_SESSION['revieweo_user'])
+    && in_array($_SESSION['revieweo_user']['role'], ['admin', 'critique']);
 ?>
 
 <section id="commentaires" class="commentaires">
     <h3>Commentaires (<?= count($commentaires) ?>)</h3>
 
-    <?php if ($estConnecte) { ?>
+    <?php if ($peutCommenter) { ?>
         <form action="ajouter_commentaire.php" method="post" class="commentaire-form">
             <input type="hidden" name="id_oeuvre" value="<?= $idOeuvre ?>">
 
@@ -20,9 +23,11 @@ $estConnecte = idUtilisateurConnecte() !== null;
 
             <button type="submit">Publier</button>
         </form>
-    <?php } else { ?>
+    <?php } elseif (!$estConnecte) { ?>
         <p><a href="connexion.php">Connecte-toi</a> pour écrire un commentaire.</p>
-    <?php } ?>
+    <?php } else { ?>
+        <p>Seuls les critiques et les administrateurs peuvent écrire des commentaires.</p>
+    <?php } ?>    
 
     <?php if (empty($commentaires)) { ?>
         <p>Aucun commentaire pour l'instant. Sois le premier !</p>

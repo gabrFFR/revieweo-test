@@ -24,9 +24,24 @@ class CommentaireManager
 
     public function ajouter(int $idOeuvre, int $idUser, string $contenu): void
     {
-        $requete = $this->pdo->prepare(
-            "INSERT INTO commentaire (id_oeuvre, id_user, contenu) VALUES (?, ?, ?)"
-        );
-        $requete->execute([$idOeuvre, $idUser, $contenu]);
+    // Vérifie le rôle de l'utilisateur
+    $requete = $this->pdo->prepare(
+        "SELECT role FROM `user` WHERE id = ?"
+    );
+    $requete->execute([$idUser]);
+
+    $user = $requete->fetch(PDO::FETCH_ASSOC);
+
+    if (!$user || !in_array($user['role'], ['admin', 'critique'])) {
+        return;
     }
+
+    $requete = $this->pdo->prepare(
+        "INSERT INTO commentaire (id_oeuvre, id_user, contenu)
+         VALUES (?, ?, ?)"
+    );
+
+    $requete->execute([$idOeuvre, $idUser, $contenu]);
+   }
+
 }
