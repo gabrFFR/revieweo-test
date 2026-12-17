@@ -125,4 +125,140 @@ INSERT INTO oeuvre (titre, type, date_sortie, resume, affiche) VALUES
 ('The Last of Us', 'serie', '2023-01-15', 'Vingt ans après qu''une pandémie a ravagé le monde, le contrebandier Joel est chargé d''escorter Ellie, une adolescente, à travers des États-Unis dévastés.', 'https://static.tvmaze.com/uploads/images/medium_portrait/563/1409008.jpg'),
 ('Black Mirror', 'serie', '2011-12-04', 'Chaque épisode raconte une histoire indépendante qui explore la face sombre des nouvelles technologies et leur impact sur nos vies.', 'https://static.tvmaze.com/uploads/images/medium_portrait/564/1411764.jpg');
 
+-- Ajouter une colonne pour les liens JustWatch
+ALTER TABLE oeuvre
+ADD COLUMN lien_justwatch VARCHAR(500) DEFAULT NULL;
+
+-- Ajouter les 40 liens JustWatch
+UPDATE oeuvre
+SET lien_justwatch = CASE titre
+
+-- ===== FILMS =====
+
+WHEN 'Titanic'
+THEN 'https://www.justwatch.com/fr/film/titanic'
+
+WHEN 'Avatar'
+THEN 'https://www.justwatch.com/fr/film/avatar'
+
+WHEN 'Avengers: Endgame'
+THEN 'https://www.justwatch.com/fr/film/avengers-4'
+
+WHEN 'Le Parrain'
+THEN 'https://www.justwatch.com/fr/film/le-parrain'
+
+WHEN 'Inception'
+THEN 'https://www.justwatch.com/fr/film/inception'
+
+WHEN 'The Dark Knight'
+THEN 'https://www.justwatch.com/fr/film/the-dark-knight-le-chevalier-noir'
+
+WHEN 'Forrest Gump'
+THEN 'https://www.justwatch.com/fr/film/forrest-gump'
+
+WHEN 'Pulp Fiction'
+THEN 'https://www.justwatch.com/fr/film/pulp-fiction'
+
+WHEN 'Le Seigneur des anneaux : La Communauté de l''anneau'
+THEN 'https://www.justwatch.com/fr/film/le-seigneur-des-anneaux-i-la-communaute-de-lanneau'
+
+WHEN 'La Reine des neiges'
+THEN 'https://www.justwatch.com/fr/film/la-reine-des-neiges'
+
+WHEN 'Star Wars : Un nouvel espoir'
+THEN 'https://www.justwatch.com/fr/film/star-wars-episode-iv-un-nouvel-espoir'
+
+WHEN 'Jurassic Park'
+THEN 'https://www.justwatch.com/fr/film/jurassic-park'
+
+WHEN 'Le Roi lion'
+THEN 'https://www.justwatch.com/fr/film/le-roi-lion'
+
+WHEN 'Matrix'
+THEN 'https://www.justwatch.com/fr/film/matrix'
+
+WHEN 'Interstellar'
+THEN 'https://www.justwatch.com/fr/film/interstellar'
+
+WHEN 'Intouchables'
+THEN 'https://www.justwatch.com/fr/film/intouchables'
+
+WHEN 'Les Évadés'
+THEN 'https://www.justwatch.com/fr/film/les-evades'
+
+WHEN 'Gladiator'
+THEN 'https://www.justwatch.com/fr/film/gladiator-2000'
+
+WHEN 'Retour vers le futur'
+THEN 'https://www.justwatch.com/fr/film/retour-vers-le-futur'
+
+WHEN 'Joker'
+THEN 'https://www.justwatch.com/fr/film/joker-2019'
+
+
+-- ===== SÉRIES =====
+
+WHEN 'Breaking Bad'
+THEN 'https://www.justwatch.com/fr/serie/breaking-bad'
+
+WHEN 'Game of Thrones'
+THEN 'https://www.justwatch.com/fr/serie/game-of-thrones'
+
+WHEN 'Stranger Things'
+THEN 'https://www.justwatch.com/fr/serie/stranger-things'
+
+WHEN 'Friends'
+THEN 'https://www.justwatch.com/fr/serie/friends'
+
+WHEN 'The Office'
+THEN 'https://www.justwatch.com/fr/serie/the-office-us'
+
+WHEN 'La Casa de Papel'
+THEN 'https://www.justwatch.com/fr/serie/la-casa-de-papel'
+
+WHEN 'Squid Game'
+THEN 'https://www.justwatch.com/fr/serie/ojingeo-geim'
+
+WHEN 'The Walking Dead'
+THEN 'https://www.justwatch.com/fr/serie/the-walking-dead'
+
+WHEN 'Peaky Blinders'
+THEN 'https://www.justwatch.com/fr/serie/peaky-blinders'
+
+WHEN 'The Crown'
+THEN 'https://www.justwatch.com/fr/serie/the-crown'
+
+WHEN 'Grey''s Anatomy'
+THEN 'https://www.justwatch.com/fr/serie/greys-anatomy'
+
+WHEN 'Les Simpson'
+THEN 'https://www.justwatch.com/fr/serie/les-simpson'
+
+WHEN 'Sherlock'
+THEN 'https://www.justwatch.com/fr/serie/sherlock'
+
+WHEN 'Dark'
+THEN 'https://www.justwatch.com/fr/serie/dark'
+
+WHEN 'The Witcher'
+THEN 'https://www.justwatch.com/fr/serie/the-witcher'
+
+WHEN 'Lupin'
+THEN 'https://www.justwatch.com/fr/serie/lupin'
+
+WHEN 'Mercredi'
+THEN 'https://www.justwatch.com/fr/serie/wednesday'
+
+WHEN 'Prison Break'
+THEN 'https://www.justwatch.com/fr/serie/prison-break'
+
+WHEN 'The Last of Us'
+THEN 'https://www.justwatch.com/fr/serie/the-last-of-us'
+
+WHEN 'Black Mirror'
+THEN 'https://www.justwatch.com/fr/serie/black-mirror'
+
+ELSE lien_justwatch
+END;
+
 ALTER TABLE commentaire ADD COLUMN note TINYINT NULL AFTER contenu;
