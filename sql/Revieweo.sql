@@ -124,3 +124,5 @@ INSERT INTO oeuvre (titre, type, date_sortie, resume, affiche) VALUES
 ('Prison Break', 'serie', '2005-08-29', 'Pour sauver son frère, condamné à mort pour un crime qu''il n''a pas commis, l''ingénieur Michael Scofield se fait volontairement incarcérer et prépare leur évasion.', 'https://static.tvmaze.com/uploads/images/medium_portrait/104/261034.jpg'),
 ('The Last of Us', 'serie', '2023-01-15', 'Vingt ans après qu''une pandémie a ravagé le monde, le contrebandier Joel est chargé d''escorter Ellie, une adolescente, à travers des États-Unis dévastés.', 'https://static.tvmaze.com/uploads/images/medium_portrait/563/1409008.jpg'),
 ('Black Mirror', 'serie', '2011-12-04', 'Chaque épisode raconte une histoire indépendante qui explore la face sombre des nouvelles technologies et leur impact sur nos vies.', 'https://static.tvmaze.com/uploads/images/medium_portrait/564/1411764.jpg');
+
+ALTER TABLE commentaire ADD COLUMN note TINYINT NULL AFTER contenu;

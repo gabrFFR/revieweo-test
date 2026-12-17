@@ -48,7 +48,7 @@ $peutCommenter = isset($_SESSION['revieweo_user'])
         <p><a href="connexion.php">Connecte-toi</a> pour écrire un commentaire.</p>
     <?php } else { ?>
         <p>Seuls les critiques et les administrateurs peuvent écrire des commentaires.</p>
-    <?php } ?>    
+    <?php } ?>
 
     <?php if (empty($commentaires)) { ?>
         <p>Aucun commentaire pour l'instant. Sois le premier !</p>
@@ -61,13 +61,22 @@ $peutCommenter = isset($_SESSION['revieweo_user'])
                    <?= htmlspecialchars($commentaire['prenom']) ?>
                    · <?= date('d/m/Y H:i', strtotime($commentaire['date_creation'])) ?>
                 </p>
+
+                <?php if ($commentaire['note'] !== null) { ?>
+                    <p class="commentaire-note" aria-label="Note : <?= (int) $commentaire['note'] ?> sur 5">
+                        <?= str_repeat('🍿', (int) $commentaire['note']) ?>
+                        <?= (int) $commentaire['note'] ?>/5
+                    </p>
+                <?php } ?>
+
                 <p><?= nl2br(htmlspecialchars($commentaire['contenu'])) ?></p>
             </div>
         <?php } ?>
 
     <?php } elseif (!empty($commentaires)) { ?>
-    
+
         <p>
             Connecte-toi pour lire les <?= count($commentaires) ?> commentaire(s).
-    <?php } ?>    
+        </p>
+    <?php } ?>
 </section>

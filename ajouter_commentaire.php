@@ -31,11 +31,17 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $idOeuvre = (int) ($_POST['id_oeuvre'] ?? 0);
 $contenu  = trim($_POST['contenu'] ?? '');
 
+// La note doit être entre 1 et 5, sinon on enregistre "pas de note"
+$note = (int) ($_POST['note'] ?? 0);
+if ($note < 1 || $note > 5) {
+    $note = null;
+}
+
 // Le film doit exister et le texte être valide (non vide, 1000 caractères max)
 $manager = new OeuvreManager($pdo);
 if ($manager->findById($idOeuvre) !== null && $contenu !== '' && mb_strlen($contenu) <= 1000) {
     $commentaireManager = new CommentaireManager($pdo);
-    $commentaireManager->ajouter($idOeuvre, $idUser, $contenu);
+    $commentaireManager->ajouter($idOeuvre, $idUser, $contenu, $note);
 }
 
 // Retour sur la fiche, directement sur la zone des commentaires

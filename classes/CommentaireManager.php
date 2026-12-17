@@ -12,7 +12,7 @@ class CommentaireManager
     public function findByOeuvre(int $idOeuvre): array
     {
         $requete = $this->pdo->prepare(
-            "SELECT c.contenu, c.date_creation, u.prenom
+            "SELECT c.contenu, c.note, c.date_creation, u.prenom
              FROM commentaire c
              JOIN `user` u ON u.id = c.id_user
              WHERE c.id_oeuvre = ?
@@ -22,54 +22,47 @@ class CommentaireManager
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function ajouter(int $idOeuvre, int $idUser, string $contenu): void
+    public function ajouter(int $idOeuvre, int $idUser, string $contenu, ?int $note = null): void
     {
-    // Vérifie le rôle de l'utilisateur
-    $requete = $this->pdo->prepare(
-        "SELECT role FROM `user` WHERE id = ?"
-    );
-    $requete->execute([$idUser]);
+        // Vérifie le rôle de l'utilisateur
+        $requete = $this->pdo->prepare(
+            "SELECT role FROM `user` WHERE id = ?"
+        );
+        $requete->execute([$idUser]);
 
-    $user = $requete->fetch(PDO::FETCH_ASSOC);
+        $user = $requete->fetch(PDO::FETCH_ASSOC);
 
-    if (!$user || !in_array($user['role'], ['admin', 'critique'])) {
-        return;
+        if (!$user || !in_array($user['role'], ['admin', 'critique'])) {
+            return;
+        }
+
+        $requete = $this->pdo->prepare(
+            "INSERT INTO commentaire (id_oeuvre, id_user, contenu, note)
+             VALUES (?, ?, ?, ?)"
+        );
+
+        $requete->execute([$idOeuvre, $idUser, $contenu, $note]);
     }
 
-    $requete = $this->pdo->prepare(
-        "INSERT INTO commentaire (id_oeuvre, id_user, contenu)
-         VALUES (?, ?, ?)"
-    );
+    public function findAll(): array
+    {
+        $requete = $this->pdo->prepare(
+            "SELECT c.id, c.contenu, c.note, c.date_creation, u.prenom, u.nom, o.titre
+             FROM commentaire c
+             JOIN `user` u ON u.id = c.id_user
+             JOIN oeuvre o ON o.id = c.id_oeuvre
+             ORDER BY c.date_creation DESC"
+        );
 
-    $requete->execute([$idOeuvre, $idUser, $contenu]);
-   }
+        $requete->execute();
+        return $requete->fetchAll(PDO::FETCH_ASSOC);
+    }
 
-
-
-   
-
-   public function findAll(): array
-   {
-    $requete = $this->pdo->prepare(
-        "SELECT c.id, c.contenu, c.date_creation, u.prenom, u.nom, o.titre
-        FROM commentaire c
-        JOIN 'user' u ON o.id = c.id_user
-        JOIN oeuvre o ON o.id = c.id_oeuvre
-        ORDER BY c.date_creation DESC"
-    );
-
-    $requete->execute(); 
-    return $requete->fetchAll(PDO:: FETCH_ASSOC);
-
-
-   }
-   public function supprimer(int $idCommentaire): void
-   {
-    $requete =$this->pdo->prepare(
-        "DELETE FROM commentaire WHERE  id = ?"
-    );
-    $requete->execute([$idCommentaire]);
-   }
-  
-
+    public function supprimer(int $idCommentaire): void
+    {
+        $requete = $this->pdo->prepare(
+            "DELETE FROM commentaire WHERE id = ?"
+        );
+        $requete->execute([$idCommentaire]);
+    }
 }
