@@ -4,12 +4,23 @@ require_once __DIR__ . '/classes/OeuvreManager.php';
 require_once __DIR__ . '/classes/Oeuvre.php';
 require_once __DIR__ . '/classes/CommentaireManager.php';
 
-// Il faut être connecté
+
+// Vérifier que l'utilisateur est connecté
 $idUser = idUtilisateurConnecte();
+
 if ($idUser === null) {
     header('Location: connexion.php');
     exit;
 }
+
+// Vérifier que son rôle permet de commenter
+$role = $_SESSION['revieweo_user']['role'] ?? '';
+
+if (!in_array($role, ['admin', 'critique'], true)) {
+    header('Location: index.php');
+    exit;
+}
+
 
 // Il faut arriver ici par le formulaire (POST)
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

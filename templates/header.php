@@ -1,3 +1,12 @@
+<?php
+
+require_once __DIR__ .'/../config.php';
+$utilisateur = $_SESSION['revieweo_user'] ?? null;
+
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="dark">
 <head>
@@ -46,12 +55,35 @@
     <?php } ?>
 
     <nav class="d-flex gap-2 align-items-center">
-      <?php if ($utilisateur) { ?>
-        <span>Bonjour <strong><?= htmlspecialchars($utilisateur['prenom']) ?></strong></span>
-        <a href="deconnexion.php" class="btn btn-outline-light btn-sm">Déconnexion</a>
-      <?php } else { ?>
-        <a href="connexion.php" class="btn btn-outline-light btn-sm">Connexion</a>
-        <a href="inscription.php" class="btn btn-warning btn-sm">Inscription</a>
-      <?php } ?>
+      
+<?php if ($utilisateur) { ?>
+
+    <span>
+        Bonjour <strong><?= htmlspecialchars($utilisateur['prenom']) ?></strong>
+    </span>
+
+    <?php if ($utilisateur['role'] === 'admin') { ?>
+        <a href="admin.php" class="btn btn-danger btn-sm">
+            Tableau de bord
+        </a>
+    <?php } ?>
+
+    <a href="deconnexion.php" class="btn btn-outline-light btn-sm">
+        Déconnexion
+    </a>
+
+<?php } else { ?>
+
+    <a href="connexion.php" class="btn btn-outline-light btn-sm">
+        Connexion
+    </a>
+
+    <a href="inscription.php" class="btn btn-warning btn-sm">
+        Inscription
+    </a>
+
+<?php } ?>
+
+
     </nav>
   </header>

@@ -44,4 +44,32 @@ class CommentaireManager
     $requete->execute([$idOeuvre, $idUser, $contenu]);
    }
 
+
+
+   
+
+   public function findAll(): array
+   {
+    $requete = $this->pdo->prepare(
+        "SELECT c.id, c.contenu, c.date_creation, u.prenom, u.nom, o.titre
+        FROM commentaire c
+        JOIN 'user' u ON o.id = c.id_user
+        JOIN oeuvre o ON o.id = c.id_oeuvre
+        ORDER BY c.date_creation DESC"
+    );
+
+    $requete->execute(); 
+    return $requete->fetchAll(PDO:: FETCH_ASSOC);
+
+
+   }
+   public function supprimer(int $idCommentaire): void
+   {
+    $requete =$this->pdo->prepare(
+        "DELETE FROM commentaire WHERE  id = ?"
+    );
+    $requete->execute([$idCommentaire]);
+   }
+  
+
 }
