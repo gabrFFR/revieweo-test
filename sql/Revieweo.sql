@@ -261,4 +261,4 @@ THEN 'https://www.justwatch.com/fr/serie/black-mirror'
 ELSE lien_justwatch
 END;
 
-ALTER TABLE commentaire ADD COLUMN note TINYINT NULL AFTER contenu;
+ALTER TABLE commentaire ADD COLUMN note TINYINT NULL AFTER contenu; 
