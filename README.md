@@ -1,44 +1,23 @@
-Voici une répartition en 6 parties pour les 6 personnes de votre groupe, avec un titre pour chacune. L'objectif est que chacun ait une partie distincte à présenter à l'oral.
-Répartition de l'oral – Projet REVIEWEO
-Personne 1 – Présentation générale du projet
-Présentation du site REVIEWEO.
-Objectif du site.
-Fonctionnalités principales.
-Présentation des utilisateurs et des différents rôles.
-Fonctionnement général du site.
-Personne 2 – Organisation de la base de données
-Présentation de MySQL et phpMyAdmin.
-Définition d'une base de données.
-Présentation des différentes tables.
-Explication des colonnes et des types de données.
-Présentation des tables user, oeuvre et commentaire.
-Personne 3 – Relations et structure SQL
-Explication des clés primaires (PRIMARY KEY).
-Explication des clés étrangères (FOREIGN KEY).
-Relations entre les différentes tables.
-Explication des relations un-à-plusieurs.
-Présentation des commandes SQL : SELECT, INSERT, UPDATE, DELETE.
-Personne 4 – Fonctionnement du PHP et connexion à la base de données
-Présentation du langage PHP.
-Explication du fichier config.php.
-Fonctionnement de PDO.
-Explication des requêtes préparées.
-Communication entre PHP et MySQL.
-Personne 5 – Inscription, connexion et commentaires
-Fonctionnement de l'inscription.
-Enregistrement des utilisateurs dans la base.
-Hachage et vérification des mots de passe.
-Fonctionnement des sessions.
-Ajout et affichage des commentaires.
-Personne 6 – Administration, sécurité et conclusion
-Présentation du panneau administrateur.
-Gestion des rôles et des autorisations.
-Affichage des commentaires avec les requêtes SQL et les JOIN.
-Suppression des commentaires.
-Sécurité : vérification administrateur et protection CSRF.
-Conclusion et bilan du projet.
-Conseil : pour que l'oral soit cohérent, faites les présentations dans cet ordre. Chaque personne explique une étape du fonctionnement de REVIEWEO, de la présentation du site jusqu'à son administration.
- 
-Abdallah MADI a remplacé le nom du groupe par zizi.
+# REVIEWEO - Compte rendu de ma contribution (Abdallah Madi)
 
- 
+## Présentation
+REVIEWEO est un projet de groupe : un site web consacré aux films et aux séries. Ma partie du travail a principalement porté sur la gestion des comptes utilisateurs, les commentaires et l'enrichissement de la base de données. J'ai travaillé avec **PHP, HTML, CSS, SQL et MySQL**.
+
+## Travail réalisé
+
+### 1. Inscription, connexion et déconnexion
+- **`inscription.php`** : j'ai créé le formulaire d'inscription (prénom, nom, e-mail, mot de passe et rôle). Le traitement vérifie les champs, refuse les adresses e-mail déjà enregistrées et enregistre les informations dans la base avec des requêtes préparées PDO. Le mot de passe est protégé avec `password_hash()`.
+- **`connexion.php`** : j'ai créé la page de connexion. Elle recherche l'utilisateur dans la base, vérifie son mot de passe avec `password_verify()` et conserve ses informations utiles dans une session PHP avant de le rediriger vers l'accueil.
+- **`deconnexion.php`** : j'ai mis en place la suppression de la session, suivie d'une redirection vers `index.php`.
+- J'ai aussi réalisé la présentation de ces pages : **fond sombre, barre de navigation REVIEWEO et formulaires centrés**.
+
+Pour la liaison des pages à la base de données, **j'ai travaillé avec Mathys**, qui a participé à cette partie technique ; je me suis occupé de la réalisation des pages.
+
+### 2. Gestion des commentaires selon le rôle
+J'ai adapté **`CommentaireManager.php`** pour que seuls les comptes ayant le rôle **critique** ou **admin** puissent enregistrer des commentaires. J'ai également modifié l'affichage du formulaire : les utilisateurs classiques ne voient plus le champ de saisie. Les visiteurs déconnectés voient le **nombre de commentaires**, mais doivent se connecter pour en lire le contenu.
+
+### 3. Ajout des liens JustWatch
+J'ai enrichi la table **`oeuvre`** avec une colonne `lien_justwatch` de type `VARCHAR(500)`, puis préparé une mise à jour SQL pour associer des liens JustWatch aux **40 œuvres (20 films et 20 séries)** présentes dans le projet. L'objectif est de permettre aux visiteurs de retrouver plus facilement où regarder chaque œuvre.
+
+## Bilan personnel
+Ce projet m'a permis de pratiquer les **formulaires PHP**, l'**authentification**, les **sessions**, les **rôles utilisateurs**, les **requêtes SQL** et les échanges avec une base **MySQL**. J'ai également appris à intégrer ma contribution dans un projet collectif et à collaborer sur la connexion entre l'interface et les données.
