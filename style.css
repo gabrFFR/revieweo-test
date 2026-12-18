@@ -56,7 +56,7 @@ main h2 {
 /* ===== 5. LA GRILLE D'AFFICHES ===== */
 .grille {
     display: grid;                       /* range les affiches en grille */
-    grid-template-columns: repeat(6, 1fr); /* 6 affiches par ligne */
+    grid-template-columns: repeat(2, 1fr); /* 6 affiches par ligne */
     gap: 20px;                           /* espace entre les affiches */
 }
 
