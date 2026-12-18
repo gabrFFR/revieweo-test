@@ -1,7 +1,7 @@
 Compte rendu – Projet Reviewéo
 
 Projet BTC – Revieweo : plateforme de critiques de films et de séries
-BTC 2e année – IPSSI · Groupe n° [à compléter] · PLANCY NAYANN
+BTC 2e année – IPSSI · Groupe n°  · PLANCY NAYANN
 Ma partie : structure du site, accueil et fiche.
 
 Introduction
